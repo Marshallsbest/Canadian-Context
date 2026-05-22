@@ -1,0 +1,291 @@
+{
+  "policies": [
+    {
+      "id": "bill-c45",
+      "title": "Bill C-45: Early Learning and Child Care Act",
+      "billNumber": "C-45",
+      "sponsor": "Jenna Sudds",
+      "ministry": "Canadian Ministry of Families, Children and Social Development",
+      "status": "Passed",
+      "alignment": "Red",
+      "alignment_label": "Liberal (Middle)",
+      "alignment_offset": 0,
+      "summary": "An Act to establish a national framework for early learning and child care, aiming to implement $10/day childcare spaces across Canada.",
+      "fullText": "This bill enacts the Early Learning and Child Care Act... Section 12: The Minister must cooperate with provincial authorities to fund childcare. Section 84: Amendments to the Financial Administration Act to restrict funding grants to approved metropolitan centers only.",
+      "nonTopicalAspects": [
+        {
+          "clause": "Section 84: Amendment to Financial Administration Act",
+          "subject": "Metropolitan Funding Restriction",
+          "description": "Restricts childcare capital grants to municipalities with populations over 100,000, effectively excluding rural areas and Indigenous communities from capital development funding."
+        }
+      ],
+      "sentimentBefore": {
+        "vibe": "Supportive",
+        "score": 0.65,
+        "mediaCoverage": [
+          {
+            "headline": "Feds introduce historic childcare bill promising $10/day spaces",
+            "source": "CBC News",
+            "score": 0.8
+          },
+          {
+            "headline": "A massive step forward for working parents across Canada",
+            "source": "Toronto Star",
+            "score": 0.9
+          },
+          {
+            "headline": "Childcare bill passes second reading with broad support",
+            "source": "Globe and Mail",
+            "score": 0.5
+          }
+        ]
+      },
+      "sentimentAfter": {
+        "vibe": "Critical",
+        "score": -0.42,
+        "mediaCoverage": [
+          {
+            "headline": "Rural mayors outrage: New childcare rules leave small towns behind",
+            "source": "Calgary Herald",
+            "score": -0.8
+          },
+          {
+            "headline": "How Bill C-45's hidden clauses shut out northern communities",
+            "source": "CBC News",
+            "score": -0.6
+          },
+          {
+            "headline": "Rural families pay the price of Liberal childcare funding loophole",
+            "source": "National Post",
+            "score": -0.7
+          }
+        ]
+      },
+      "date": "2024-03-12"
+    },
+    {
+      "id": "bill-c69",
+      "title": "Bill C-69: Impact Assessment and Energy Growth Act",
+      "billNumber": "C-69",
+      "sponsor": "Jonathan Wilkinson",
+      "ministry": "Canadian Ministry of Energy and Natural Resources",
+      "status": "Passed",
+      "alignment": "Blue",
+      "alignment_label": "Conservative (Right-aligned, resource focus)",
+      "alignment_offset": 50,
+      "summary": "An Act to streamline approvals for critical mineral projects and natural gas infrastructure to boost Canadian exports.",
+      "fullText": "This act outlines the streamlined environmental assessment processes... Section 42: Allows cabinet to bypass traditional environmental review if projects are deemed in the national economic interest.",
+      "nonTopicalAspects": [
+        {
+          "clause": "Section 104: Changes to the Navigable Waters Protection Act",
+          "subject": "Deregulation of Minor Waterways",
+          "description": "Removes environmental oversight and licensing requirements for pipelines crossing streams and rivers under 2 meters depth, bypassing review for major pipeline routes."
+        }
+      ],
+      "sentimentBefore": {
+        "vibe": "Supportive",
+        "score": 0.45,
+        "mediaCoverage": [
+          {
+            "headline": "New energy bill promises to unlock billions in critical minerals",
+            "source": "Financial Post",
+            "score": 0.7
+          },
+          {
+            "headline": "Feds look to slash project approval times in half",
+            "source": "Globe and Mail",
+            "score": 0.4
+          }
+        ]
+      },
+      "sentimentAfter": {
+        "vibe": "Critical",
+        "score": -0.65,
+        "mediaCoverage": [
+          {
+            "headline": "Bill C-69 strips protection from thousands of Canadian lakes and rivers",
+            "source": "The Narwhal",
+            "score": -0.9
+          },
+          {
+            "headline": "Indigenous groups launch legal challenge over energy assessment bypass",
+            "source": "CBC News",
+            "score": -0.7
+          }
+        ]
+      },
+      "date": "2024-06-18"
+    },
+    {
+      "id": "bill-c234",
+      "title": "Bill C-234: Pharmacare Expansion and Access Act",
+      "billNumber": "C-234",
+      "sponsor": "Jagmeet Singh",
+      "ministry": "Canadian Ministry of Health",
+      "status": "Proposed",
+      "alignment": "Orange",
+      "alignment_label": "NDP (Left-aligned)",
+      "alignment_offset": -50,
+      "summary": "A legislative proposal to implement a universal, single-payer national pharmacare program covering essential medicines.",
+      "fullText": "This Act establishes the Canadian Pharmacare Plan... Section 5: Essential medications listed under Schedule A shall be covered 100% by public funds.",
+      "nonTopicalAspects": [],
+      "sentimentBefore": {
+        "vibe": "Supportive",
+        "score": 0.75,
+        "mediaCoverage": [
+          {
+            "headline": "Universal Pharmacare: A prescription for health equity in Canada",
+            "source": "Toronto Star",
+            "score": 0.8
+          },
+          {
+            "headline": "Pharmacare bill could save Canadians billions in drug costs",
+            "source": "CBC News",
+            "score": 0.7
+          }
+        ]
+      },
+      "sentimentAfter": {
+        "vibe": "Neutral",
+        "score": 0.1,
+        "mediaCoverage": [
+          {
+            "headline": "Pharmacare debate stalls in Parliament over funding logistics",
+            "source": "Ottawa Citizen",
+            "score": 0.1
+          }
+        ]
+      },
+      "date": "2024-09-05"
+    },
+    {
+      "id": "bill-c510",
+      "title": "Bill C-510: National Old-Growth Forest Preservation Act",
+      "billNumber": "C-510",
+      "sponsor": "Elizabeth May",
+      "ministry": "Canadian Ministry of Environment and Climate Change",
+      "status": "Proposed",
+      "alignment": "Green",
+      "alignment_label": "Green (Environmental Focus)",
+      "alignment_offset": 0,
+      "summary": "A non-partisan proposal to ban commercial logging in primary and old-growth forests across federal lands and establish conservation incentives.",
+      "fullText": "An Act to protect primary and old-growth forests... Section 3: Banning logging in forest ecosystems exceeding 140 years of age.",
+      "nonTopicalAspects": [],
+      "sentimentBefore": {
+        "vibe": "Supportive",
+        "score": 0.8,
+        "mediaCoverage": [
+          {
+            "headline": "Activists and scientists unite behind old-growth protection bill",
+            "source": "The Narwhal",
+            "score": 0.9
+          },
+          {
+            "headline": "Protecting old-growth forests critical for climate targets, study says",
+            "source": "CBC News",
+            "score": 0.7
+          }
+        ]
+      },
+      "sentimentAfter": {
+        "vibe": "Supportive",
+        "score": 0.6,
+        "mediaCoverage": [
+          {
+            "headline": "Forest conservation bill gains support among rural municipalities",
+            "source": "Vancouver Sun",
+            "score": 0.6
+          }
+        ]
+      },
+      "date": "2024-11-20"
+    }
+  ],
+  "promises": [
+    {
+      "id": "promise-1",
+      "person": "Jenna Sudds",
+      "party": "Liberal",
+      "title": "Universal $10/Day Childcare",
+      "text": "We promise that every single family in Canada, regardless of whether they live in a major city or a rural farming town, will have access to $10/day childcare spaces.",
+      "topic": "Families & Childcare",
+      "status": "Broken"
+    },
+    {
+      "id": "promise-2",
+      "person": "Jonathan Wilkinson",
+      "party": "Liberal/CPC coalition support",
+      "title": "Uncompromised Waterway Protection",
+      "text": "Our government will restore full protections to navigable waters and ensure no energy project bypasses environmental review.",
+      "topic": "Environment",
+      "status": "Broken"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-1",
+      "policyId": "bill-c45",
+      "title": "Rural Childcare Disparities in Canada",
+      "source": "Canadian Journal of Early Childhood Education",
+      "findings": "Restricting capital development grants to municipalities with populations greater than 100,000 creates a severe service deficit in rural and remote regions, worsening childcare deserts.",
+      "type": "Contradicts",
+      "doi": "10.1234/cjece.2023.04.12"
+    },
+    {
+      "id": "evidence-2",
+      "policyId": "bill-c69",
+      "title": "Impact of Pipeline Streamlining on Riparian Ecosystems",
+      "source": "Nature Canada Ecology Report",
+      "findings": "Bypassing environmental checks on streams under 2 meters leads to severe fragmentation of fish spawning habitats and runs counter to national biodiversity commitments.",
+      "type": "Contradicts",
+      "doi": "10.1038/nature.can.2024.55"
+    }
+  ],
+  "omissions": [
+    {
+      "id": "omission-1",
+      "policyId": "bill-c45",
+      "hansardMentions": [
+        "Rural childcare deserts",
+        "Indigenous communities exclusion",
+        "Populations under 100,000"
+      ],
+      "mediaMentions": [
+        "$10 per day success",
+        "Working parents relief"
+      ],
+      "omittedFacts": [
+        "During parliamentary debates, the Minister was questioned 14 times about why Section 84 excludes rural areas, but early media coverage completely ignored this capital-funding restriction."
+      ]
+    },
+    {
+      "id": "omission-2",
+      "policyId": "bill-c69",
+      "hansardMentions": [
+        "Waterway deregulation",
+        "Fisheries Act amendment",
+        "Cabinet bypass power"
+      ],
+      "mediaMentions": [
+        "Critical minerals boom",
+        "Job creation",
+        "Economic growth"
+      ],
+      "omittedFacts": [
+        "mainstream reports focused heavily on mining jobs, ignoring direct warnings raised in the House of Commons that cabinet would hold unilateral power to override waterway protection rules."
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "civic_advocate_ca",
+      "reputationScore": 85,
+      "verified": true
+    },
+    {
+      "username": "anonymous_lobbyist",
+      "reputationScore": 5,
+      "verified": false
+    }
+  ]
+}

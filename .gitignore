@@ -1,0 +1,32 @@
+# ==========================================
+# 🇨🇦 CANADIAN CONTEXT — .gitignore
+# ==========================================
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment secrets — NEVER commit real credentials
+.env
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Neo4j local data
+neo4j-data/
+
+# Ollama model cache (large binary files)
+.ollama/

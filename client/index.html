@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canadian Context - Political Accountability & Media Analysis Graph</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- D3.js CDN -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Premium Header (Canadiana red/white styling) -->
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="maple-leaf">🍁</span>
+      <div class="logo-text">
+        <h1>CANADIAN CONTEXT</h1>
+        <p class="tagline">Legislative Accountability & Media Analysis Graph</p>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Reputation Score Indicator -->
+      <div class="user-reputation" id="userReputationContainer">
+        <span class="user-icon">👤</span>
+        <span class="username">civic_advocate_ca</span>
+        <span class="rep-badge">Rep Score: <strong id="repScore">85</strong></span>
+      </div>
+
+      <!-- Stripe Monetization Toggles -->
+      <div class="tier-badge free-tier active" id="freeTierBtn">Free Researcher</div>
+      <button class="upgrade-btn" id="upgradeBtn">Upgrade to Pro</button>
+    </div>
+  </header>
+
+  <!-- Dashboard Grid -->
+  <main class="dashboard-grid">
+    
+    <!-- Left Column: Controls & Dynamic D3 Timeline -->
+    <section class="timeline-section glass-panel">
+      <div class="section-header">
+        <h2>🇨🇦 Legislation Lifecycle Timeline</h2>
+        <div class="time-cursor-info">
+          <span>Move cursor along timeline to magnify (Z-axis zoom)</span>
+        </div>
+      </div>
+      
+      <!-- D3 SVG container -->
+      <div class="timeline-visual-wrapper">
+        <div id="timelineContainer"></div>
+      </div>
+
+      <!-- Legend Panel -->
+      <div class="timeline-legend">
+        <div class="legend-item"><span class="dot orange"></span> Left (Orange)</div>
+        <div class="legend-item"><span class="dot red"></span> Liberal / Middle (Red)</div>
+        <div class="legend-item"><span class="dot blue"></span> Right (Blue)</div>
+        <div class="legend-item"><span class="dot green"></span> Non-Partisan Environmental (Green)</div>
+      </div>
+    </section>
+
+    <!-- Right Column: Inspector & Accountability Engines -->
+    <section class="inspector-section">
+      
+      <!-- Before & After Context Panel -->
+      <article class="inspector-card glass-panel" id="contextEnginePanel">
+        <div class="card-header">
+          <h3>🔍 Before & After Context Engine</h3>
+          <span class="badge" id="billStatusBadge">Select a Bill</span>
+        </div>
+        
+        <div class="card-body" id="inspectorInstructions">
+          <p class="placeholder-text">Click a policy node on the timeline to analyze its lifecycle phases, promises, news sentiment, and hidden payload.</p>
+        </div>
+
+        <div class="context-details hidden" id="contextDetails">
+          <h4 id="inspectorBillTitle">Bill C-45: Early Learning and Child Care Act</h4>
+          
+          <div class="lifecycle-stages">
+            <!-- Stage 1: The Promise -->
+            <div class="stage-block">
+              <h5>1. The Promise</h5>
+              <p class="text-data" id="stagePromiseText">...</p>
+            </div>
+            
+            <!-- Stage 2: The Sale (Before) -->
+            <div class="stage-block">
+              <h5>2. The Sale (Before Passage)</h5>
+              <div class="sentiment-bar-wrapper">
+                <span class="sentiment-label">Media Vibe:</span>
+                <span class="vibe-tag" id="stageBeforeVibe">...</span>
+                <span class="sentiment-score" id="stageBeforeScore">...</span>
+              </div>
+              <div class="headlines-list" id="stageBeforeHeadlines">
+                <!-- CBC/Star headlines -->
+              </div>
+            </div>
+            
+            <!-- Stage 3: The Hidden Payload -->
+            <div class="stage-block warning-border">
+              <h5>3. The Hidden Payload (Omnibus Clauses)</h5>
+              <div id="stageHiddenPayload">
+                <!-- Clause list -->
+              </div>
+            </div>
+            
+            <!-- Stage 4: The Outcome (After) -->
+            <div class="stage-block">
+              <h5>4. The Outcome (After Passage)</h5>
+              <div class="sentiment-bar-wrapper">
+                <span class="sentiment-label">Media Vibe:</span>
+                <span class="vibe-tag" id="stageAfterVibe">...</span>
+                <span class="sentiment-score" id="stageAfterScore">...</span>
+              </div>
+              <div class="headlines-list" id="stageAfterHeadlines">
+                <!-- Outcome headlines -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Omission & Hypocrisy Engine -->
+      <article class="inspector-card glass-panel" id="omissionsPanel">
+        <div class="card-header">
+          <h3>⚖️ Omission & Hypocrisy Engine</h3>
+        </div>
+        <div class="card-body">
+          <div class="comparison-grid">
+            <div class="comparison-column">
+              <h4>🗣️ Debated in Hansard</h4>
+              <ul class="tag-list" id="hansardTags">
+                <li>Select a policy to view</li>
+              </ul>
+            </div>
+            <div class="comparison-column">
+              <h4>📰 Highlighted in News</h4>
+              <ul class="tag-list" id="newsTags">
+                <li>Select a policy to view</li>
+              </ul>
+            </div>
+          </div>
+          <div class="omission-result-box warning-bg hidden" id="omissionReport">
+            <h5>⚠️ Omitted Consequences:</h5>
+            <p id="omissionText">...</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contradiction Alerts (The Bait-and-Switch detector) -->
+      <article class="inspector-card glass-panel" id="discrepancyPanel">
+        <div class="card-header">
+          <h3>🚨 Bait-and-Switch Conflicts</h3>
+        </div>
+        <div class="card-body scrollable-content" id="discrepanciesList">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+
+      <!-- Contributor Reputation & Record of Truth Edit Box -->
+      <article class="inspector-card glass-panel">
+        <div class="card-header">
+          <h3>✍️ Edit Record of Truth</h3>
+        </div>
+        <div class="card-body">
+          <p class="sub-text">Only contributors with a <strong>Reputation Score >= 50</strong> can submit verified edits. Unverified edits undergo peer reviews.</p>
+          
+          <div class="edit-input-group">
+            <label for="policyEditSelect">Target Policy</label>
+            <select id="policyEditSelect">
+              <option value="bill-c45">Bill C-45</option>
+              <option value="bill-c69">Bill C-69</option>
+            </select>
+
+            <label for="editProposalText">Proposed Fact / Clause Details</label>
+            <textarea id="editProposalText" placeholder="Enter documented omission or hidden clause..."></textarea>
+            
+            <button class="submit-edit-btn" id="submitEditBtn">Submit to Record of Truth</button>
+          </div>
+
+          <div class="reputation-voting-container">
+            <h4>Verify Contributors</h4>
+            <div class="contributor-row">
+              <span class="user-label">👤 user_lobby_check</span>
+              <span class="rep-tag">Rep: 5</span>
+              <div class="vote-actions">
+                <button class="vote-btn upvote" onclick="voteReputation('user_lobby_check', 'upvote')">▲ Agree</button>
+                <button class="vote-btn downvote" onclick="voteReputation('user_lobby_check', 'downvote')">▼ Disagree</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      
+    </section>
+
+  </main>
+
+  <!-- Pro Upgrade Modal -->
+  <div class="modal-overlay hidden" id="proModal">
+    <div class="modal-card glass-panel">
+      <h3>🚀 Unlock Pro Researcher Status</h3>
+      <p>Gain unlimited access to deep omnibus clause parsing, custom Ollama prompt settings, scientific evidence exports, and verified contributor badges.</p>
+      <div class="price-box">
+        <span class="currency">$</span><span class="price">15</span><span class="duration">/mo CAD</span>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="closeProModalBtn">Cancel</button>
+        <button class="modal-btn confirm" id="checkoutBtn">Checkout (Test Stripe)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App logic scripts -->
+  <script src="timeline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

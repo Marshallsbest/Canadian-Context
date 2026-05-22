@@ -1,0 +1,20 @@
+{
+  "name": "canadian-context",
+  "version": "1.0.0",
+  "description": "Canadian Context - Political Accountability & Media Analysis Graph",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "init-db": "node server/db/init_db.js",
+    "discrepancy": "node server/scripts/discrepancy.js"
+  },
+  "keywords": [
+    "neo4j",
+    "civic-tech",
+    "canada",
+    "d3"
+  ],
+  "author": "marshallsbest",
+  "license": "MIT"
+}
